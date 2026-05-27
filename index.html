@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecosistema Pedagógico 2026 - Manuel Puebla</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for visuals -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      /* Palette based on dark/light mode */
+      --bg-main: #0f172a;
+      --bg-sidebar: #1e293b;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-primary: #8b5cf6;
+      --accent-secondary: #06b6d4;
+      --accent-light: rgba(139, 92, 246, 0.1);
+      
+      /* Energy colors */
+      --energy-high: #ef4444;
+      --energy-medium: #f59e0b;
+      --energy-low: #10b981;
+      
+      /* Project type colors */
+      --type-metodologia: #f43f5e;
+      --type-taller: #f97316;
+      --type-recurso: #3b82f6;
+      --type-laboratorio: #06b6d4;
+      --type-libro: #ec4899;
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5f9;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-primary: #7c3aed;
+      --accent-secondary: #0891b2;
+      --accent-light: rgba(124, 58, 237, 0.08);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Sidebar Styles */
+    aside {
+      width: 280px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-header .logo-icon {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .sidebar-header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .sidebar-header span {
+      font-size: 0.75rem;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-grow: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--text-main);
+      background-color: var(--accent-light);
+    }
+
+    .nav-item.active {
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding-left: 12px;
+    }
+
+    .nav-item i {
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .theme-toggle-btn, .reset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card-hover);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .theme-toggle-btn:hover, .reset-btn:hover {
+      background-color: var(--border-color);
+    }
+
+    .reset-btn {
+      background-color: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+    .reset-btn:hover {
+      background-color: rgba(239, 68, 68, 0.16);
+      border-color: #ef4444;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+    }
+
+    .user-avatar {
+      background-color: var(--accent-primary);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .user-info h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .user-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Main Content Area */
+    main {
+      margin-left: 280px;
+      flex-grow: 1;
+      min-height: 100vh;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      transition: margin-left 0.3s ease;
+      max-width: calc(100% - 280px);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 20px;
+    }
+
+    .header-title h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .header-title p {
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background-color: var(--bg-card);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .filter-select {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-select:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      flex-grow: 1;
+      max-width: 300px;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 12px 8px 36px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-primary);
+    }
+
+    .kpi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-light);
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .kpi-info h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .kpi-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Views container */
+    .view-content {
+      display: none;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .view-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 1. ECOSISTEMA OVERVIEW VIEW */
+    .ecosistema-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 32px;
+    }
+
+    .pedagogical-model-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: var(--accent-primary);
+    }
+
+    .pedagogical-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 30px;
+    }
+
+    .pedagogical-steps::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 30px;
+      right: 30px;
+      height: 4px;
+      background-color: var(--border-color);
+      z-index: 1;
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 14%;
+      position: relative;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    .step-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--bg-sidebar);
+      border: 3px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .step-node:hover .step-circle, .step-node.active .step-circle {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+    }
+
+    .step-name {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .step-desc {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .step-details-box {
+      margin-top: 24px;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      min-height: 80px;
+    }
+
+    .step-details-box h5 {
+      font-size: 0.9rem;
+      color: var(--accent-primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-details-box p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .project-lines-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .line-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .line-card h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .line-card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line-card-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .line-card-list li:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+
+    .line-card-list li .badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* Right Sidebar in Overview */
+    .overview-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .goals-card, .notion-tips-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .checklist-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .checklist-item i {
+      color: var(--accent-secondary);
+      margin-top: 3px;
+      font-size: 0.9rem;
+    }
+
+    .checklist-info h5 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .checklist-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* 2. CARTA GANTT VIEW */
+    .gantt-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .gantt-header {
+      display: grid;
+      grid-template-columns: 240px repeat(7, 1fr);
+      border-bottom: 2px solid var(--border-color);
+      background-color: var(--bg-sidebar);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      min-width: 1000px;
+    }
+
+    .gantt-header-cell {
+      padding: 16px;
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .gantt-header-cell:first-child {
+      text-align: left;
+      border-right: 2px solid var(--border-color);
+    }
+
+    .gantt-body {
+      min-width: 1000px;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 240px repeat(7, 1fr);
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      min-height: 56px;
+      align-items: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .gantt-row:hover {
+      background-color: var(--bg-card-hover);
+    }
+
+    .gantt-project-cell {
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-right: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .gantt-project-cell .type-badge {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .gantt-grid-cell {
+      border-right: 1px solid var(--border-color);
+      height: 100%;
+      position: relative;
+    }
+
+    .gantt-bar {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 28px;
+      border-radius: var(--radius-sm);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+
+    .gantt-bar:hover {
+      transform: translateY(-50%) scale(1.02);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      filter: brightness(1.1);
+    }
+
+    /* Positioning utilities for Gantt bars */
+    .range-jun-jun { left: 5px; width: calc(100% - 10px); }
+    .range-jul-ago { left: calc(100% + 5px); width: calc(200% - 10px); }
+    .range-sep-oct { left: calc(300% + 5px); width: calc(200% - 10px); }
+    .range-nov-nov { left: calc(500% + 5px); width: calc(100% - 10px); }
+    .range-dic-dic { left: calc(600% + 5px); width: calc(100% - 10px); }
+    
+    .range-jun-dic { left: 5px; width: calc(700% - 10px); }
+    .range-jul-dic { left: calc(100% + 5px); width: calc(600% - 10px); }
+    .range-sep-dic { left: calc(300% + 5px); width: calc(400% - 10px); }
+    .range-nov-dic { left: calc(500% + 5px); width: calc(200% - 10px); }
+
+    .gantt-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+      padding: 16px;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    /* 3. RUTA PEDAGÓGICA (HOW TO START) VIEW */
+    .ruta-layout {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+    }
+
+    .ruta-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 40px;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
+      z-index: 1;
+    }
+
+    .ruta-step {
+      display: flex;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ruta-badge {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background-color: var(--bg-sidebar);
+      border: 4px solid var(--accent-primary);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .ruta-step:hover .ruta-badge {
+      transform: scale(1.05);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+    }
+
+    .ruta-badge span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ruta-badge h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      line-height: 1.1;
+    }
+
+    .ruta-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      flex-grow: 1;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .ruta-card:hover {
+      border-color: var(--accent-secondary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ruta-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ruta-card h3 .time-label {
+      font-size: 0.8rem;
+      background-color: var(--accent-light);
+      color: var(--accent-primary);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .ruta-card p {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .ruta-projects-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ruta-project-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .ruta-project-row:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+
+    .ruta-project-row .desc-preview {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-left: 12px;
+      flex-grow: 1;
+    }
+
+    .ruta-project-row i {
+      color: var(--text-muted);
+    }
+
+    /* 4. BIBLIOTECA VIEW (CARDS) */
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: var(--accent-primary);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent-primary);
+    }
+
+    .project-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .project-card-title h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .project-card-title span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .project-card-body p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .project-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.75rem;
+    }
+
+    .meta-energy {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .energy-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .meta-deliverables {
+      color: var(--accent-secondary);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 5. TABLERO KANBAN (TRELLO) VIEW */
+    .kanban-board-wrapper {
+      overflow-x: auto;
+      padding-bottom: 20px;
+      margin-top: 8px;
+    }
+
+    .kanban-board {
+      display: flex;
+      gap: 20px;
+      min-height: calc(100vh - 280px);
+      align-items: flex-start;
+      padding: 4px;
+      width: max-content;
+    }
+
+    .kanban-column {
+      width: 290px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 260px);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .kanban-column.drag-over {
+      border-color: var(--accent-primary);
+      background-color: var(--bg-card-hover);
+      transform: scale(1.01);
+    }
+
+    .kanban-column-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'Outfit', sans-serif;
+      user-select: none;
+    }
+
+    .kanban-column-header .count-badge {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .kanban-cards-container {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      flex-grow: 1;
+      min-height: 120px;
+    }
+
+    .kanban-card {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      cursor: grab;
+      position: relative;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .kanban-card:active {
+      cursor: grabbing;
+    }
+
+    .kanban-card.dragging {
+      opacity: 0.4;
+      transform: scale(0.95);
+    }
+
+    .kanban-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kanban-card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .kanban-card-type {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .kanban-card-progress {
+      height: 5px;
+      background-color: var(--border-color);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .kanban-card-progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--accent-secondary), var(--accent-primary));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .kanban-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+    }
+
+    .kanban-card-meta .energy-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .kanban-card-meta .task-count {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent-secondary);
+      font-weight: 600;
+    }
+
+    /* Detail Side Drawer */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -520px;
+      width: 500px;
+      height: 100vh;
+      background-color: var(--bg-sidebar);
+      border-left: 1px solid var(--border-color);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .drawer.active {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .drawer-title h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .drawer-title .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: white;
+      margin-top: 6px;
+    }
+
+    .close-drawer-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 4px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .close-drawer-btn:hover {
+      background-color: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+
+    .drawer-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .drawer-section h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-section h4 i {
+      color: var(--accent-primary);
+    }
+
+    .drawer-section p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .drawer-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      background-color: var(--bg-main);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .drawer-meta-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .drawer-meta-item strong {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .deliverables-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .deliverable-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .deliverable-item i {
+      color: var(--accent-secondary);
+      margin-top: 3px;
+    }
+
+    /* Interactive Tasks Timeline / Checklist */
+    .tasks-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-timeline-item {
+      display: flex;
+      gap: 16px;
+      position: relative;
+      align-items: center;
+      background-color: var(--bg-main);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+
+    .task-timeline-item:hover {
+      border-color: var(--accent-primary);
+      transform: translateX(2px);
+    }
+
+    .task-checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-sidebar);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: transparent;
+      font-size: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .task-timeline-item.done .task-checkbox {
+      background-color: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+      color: white;
+    }
+
+    .task-content {
+      flex-grow: 1;
+    }
+
+    .task-content h5 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .task-timeline-item.done .task-content h5 {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-content p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .ecosistema-layout {
+        grid-template-columns: 1fr;
+      }
+      .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      aside {
+        transform: translateX(-100%);
+      }
+      main {
+        margin-left: 0;
+        padding: 20px;
+        max-width: 100%;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+      .drawer {
+        width: 100%;
+        right: -100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside>
+    <div class="sidebar-header">
+      <div class="logo-icon">
+        <i class="fa-solid fa-compass"></i>
+      </div>
+      <div>
+        <h1>Ecosistema 2026</h1>
+        <span>Música & Tecnología</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-item active" onclick="switchView('ecosistema')">
+        <i class="fa-solid fa-cubes"></i> Ecosistema
+      </button>
+      <button class="nav-item" onclick="switchView('kanban')">
+        <i class="fa-solid fa-square-poll-horizontal"></i> Tablero Kanban
+      </button>
+      <button class="nav-item" onclick="switchView('gantt')">
+        <i class="fa-solid fa-chart-gantt"></i> Carta Gantt
+      </button>
+      <button class="nav-item" onclick="switchView('ruta')">
+        <i class="fa-solid fa-route"></i> ¿Por dónde empezar?
+      </button>
+      <button class="nav-item" onclick="switchView('biblioteca')">
+        <i class="fa-solid fa-book-open-reader"></i> Fichas de Proyectos
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle-btn" style="margin-bottom: 6px;" onclick="toggleTheme()">
+        <span>Modo Oscuro / Claro</span>
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+      <button class="reset-btn" onclick="resetData()">
+        <span>Restablecer Ecosistema</span>
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+      <div class="user-profile" style="margin-top: 8px;">
+        <div class="user-avatar">MP</div>
+        <div class="user-info">
+          <h4>Manuel Puebla</h4>
+          <p>Docente Creador</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main>
+    <header>
+      <div class="header-title">
+        <h2 id="view-title">Ecosistema 2026</h2>
+        <p id="view-subtitle">Resumen ejecutivo y modelo de pedagogías activas</p>
+      </div>
+
+      <!-- Filters (Visible in Kanban, Gantt & Cards) -->
+      <div class="filter-bar" id="filter-bar" style="display: none;">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="search-input" id="search-box" placeholder="Buscar proyecto..." oninput="applyFilters()">
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Tipo:</span>
+          <select class="filter-select" id="filter-type" onchange="applyFilters()">
+            <option value="todos">Todos</option>
+            <option value="Metodología">Metodologías</option>
+            <option value="Taller">Talleres</option>
+            <option value="Recurso">Recursos</option>
+            <option value="Laboratorio">Laboratorios</option>
+            <option value="Libro">Libros</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Energía:</span>
+          <select class="filter-select" id="filter-energy" onchange="applyFilters()">
+            <option value="todos">Cualquiera</option>
+            <option value="Alto">Alto 🔥</option>
+            <option value="Medio">Medio ⚡</option>
+            <option value="Bajo">Bajo 🌱</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI INDICATORS (Global context) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon"><i class="fa-solid fa-diagram-project"></i></div>
+        <div class="kpi-info">
+          <h3 id="kpi-total">11</h3>
+          <p>Proyectos en Ecosistema</p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="color: var(--accent-secondary); background-color: rgba(6, 182, 212, 0.1);"><i class="fa-solid fa-play"></i></div>
+        <div class="kpi-info">
+          <h3 id="kpi-active">5</h3>
+          <p>Proyectos Activos</p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="color: var(--energy-medium); background-color: rgba(245, 158, 11, 0.1);"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-info">
+          <h3 id="kpi-tasks-progress">0%</h3>
+          <p>Hitos Completados</p>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon" style="color: var(--energy-low); background-color: rgba(16, 185, 129, 0.1);"><i class="fa-solid fa-clock"></i></div>
+        <div class="kpi-info">
+          <h3 id="kpi-hours">~40 hrs</h3>
+          <p>Inversión del Mes Est.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: ECOSISTEMA OVERVIEW -->
+    <div id="view-ecosistema" class="view-content active">
+      <div class="ecosistema-layout">
+        <div class="overview-main">
+          
+          <!-- Pedagogical Model Concept Card -->
+          <div class="pedagogical-model-card">
+            <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Modelo Pedagógico Transversal</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px;">
+              Tus proyectos no son iniciativas aisladas, sino parte de una estructura secuencial diseñada para democratizar el aprendizaje musical activo. Este es tu modelo metodológico:
+            </p>
+            
+            <div class="pedagogical-steps">
+              <div class="step-node active" onclick="showStepDetail('acceso')">
+                <div class="step-circle">1</div>
+                <div class="step-name">Acceso</div>
+                <div class="step-desc">Sin barreras ni miedo</div>
+              </div>
+              <div class="step-node" onclick="showStepDetail('experiencia')">
+                <div class="step-circle">2</div>
+                <div class="step-name">Experiencia</div>
+                <div class="step-desc">El sonido corporal y espacial</div>
+              </div>
+              <div class="step-node" onclick="showStepDetail('representacion')">
+                <div class="step-circle">3</div>
+                <div class="step-name">Representación</div>
+                <div class="step-desc">Colores y bigramas</div>
+              </div>
+              <div class="step-node" onclick="showStepDetail('construccion')">
+                <div class="step-circle">4</div>
+                <div class="step-name">Construcción</div>
+                <div class="step-desc">Creación del instrumento</div>
+              </div>
+              <div class="step-node" onclick="showStepDetail('performance')">
+                <div class="step-circle">5</div>
+                <div class="step-name">Performance</div>
+                <div class="step-desc">Música viva colectiva</div>
+              </div>
+              <div class="step-node" onclick="showStepDetail('reflexion')">
+                <div class="step-circle">6</div>
+                <div class="step-name">Reflexión</div>
+                <div class="step-desc">Análisis y documentación</div>
+              </div>
+            </div>
+            
+            <div class="step-details-box" id="step-details-content">
+              <h5>1. Acceso (Entrada Demócrata)</h5>
+              <p>El estudiante entra al mundo musical sin barreras técnicas ni miedo al error. Utilización de materiales muy simples (baldes, botellas, cuerpo, una cuerda) para asegurar el éxito inmediato desde el primer minuto.</p>
+            </div>
+          </div>
+
+          <!-- Project Categories List -->
+          <div class="project-lines-grid">
+            <div class="line-card">
+              <h4><i class="fa-solid fa-guitar" style="color: var(--type-metodologia)"></i> Metodologías y Aulas</h4>
+              <ul class="line-card-list">
+                <li onclick="showProjectDetails('percutodo')">
+                  <span>🥁 Percutodo</span>
+                  <span class="badge" style="background-color: var(--type-metodologia); color: white;">Base Ritmo</span>
+                </li>
+                <li onclick="showProjectDetails('boomwhackers')">
+                  <span>🌈 Boomwhackers</span>
+                  <span class="badge" style="background-color: var(--type-metodologia); color: white;">Melodía</span>
+                </li>
+                <li onclick="showProjectDetails('cuerdotodo')">
+                  <span>🎻 Cuerdotodo</span>
+                  <span class="badge" style="background-color: var(--type-metodologia); color: white;">Cuerdas</span>
+                </li>
+                <li onclick="showProjectDetails('libro_preescolar')">
+                  <span>🧸 Libro Preescolar</span>
+                  <span class="badge" style="background-color: var(--type-libro); color: white;">Guía Docente</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="line-card">
+              <h4><i class="fa-solid fa-microchip" style="color: var(--type-taller)"></i> Formación y Tecnología</h4>
+              <ul class="line-card-list">
+                <li onclick="showProjectDetails('ia_docentes')">
+                  <span>🏫 IA para Docentes I & II</span>
+                  <span class="badge" style="background-color: var(--type-taller); color: white;">Monetización</span>
+                </li>
+                <li onclick="showProjectDetails('makey_makey')">
+                  <span>🎤 Makey Makey Taller</span>
+                  <span class="badge" style="background-color: var(--type-taller); color: white;">Físico</span>
+                </li>
+                <li onclick="showProjectDetails('vibecoding')">
+                  <span>💻 Vibecoding Taller</span>
+                  <span class="badge" style="background-color: var(--type-taller); color: white;">Código</span>
+                </li>
+                <li onclick="showProjectDetails('reversiones_suno')">
+                  <span>🤖 Reversiones Suno AI</span>
+                  <span class="badge" style="background-color: var(--type-recurso); color: white;">Recurso</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Sidebar: Next Steps & Notion Architecture -->
+        <div class="overview-sidebar">
+          <div class="goals-card">
+            <h4 class="section-title" style="margin-bottom:12px; font-size:1.1rem;"><i class="fa-solid fa-flag"></i> Hitos Junio 2026</h4>
+            <div class="checklist-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <div class="checklist-info">
+                <h5>Estandarización Gráfica</h5>
+                <p>Definir sistema híbrido de bigrama/colores para partituras.</p>
+              </div>
+            </div>
+            <div class="checklist-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <div class="checklist-info">
+                <h5>Prototipado Físico</h5>
+                <p>Pruebas de válvula para botellas y piezoeléctrico de una cuerda.</p>
+              </div>
+            </div>
+            <div class="checklist-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <div class="checklist-info">
+                <h5>Curva Suno AI</h5>
+                <p>Establecer flujo de prompts e integración de voces propias.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="notion-tips-card">
+            <h4 class="section-title" style="margin-bottom:12px; font-size:1.1rem;"><i class="fa-solid fa-circle-info"></i> Estructura Recomendada</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 12px;">
+              Para que Notion sea sostenible, asocia tus proyectos a <strong>4 bases de datos conectadas</strong>:
+            </p>
+            <ul style="font-size: 0.78rem; color: var(--text-muted); padding-left: 18px; line-height: 1.4;">
+              <li><strong>Proyectos Maestros</strong>: Objetivos, entregables y prioridad de energía.</li>
+              <li><strong>Biblioteca Pedagógica</strong>: Ficha única para cada actividad (filtrable por curso/instrumento).</li>
+              <li><strong>Documentación y Aprendizajes</strong>: Tu bitácora corta de "qué funcionó, qué falló".</li>
+              <li><strong>Calendario Real</strong>: Solo hitos y entregables de fin de mes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: TABLERO KANBAN (TRELLO STYLE) -->
+    <div id="view-kanban" class="view-content">
+      <div class="kanban-board-wrapper">
+        <div class="kanban-board">
+          
+          <!-- Columns will be injected by JavaScript -->
+          <div class="kanban-column" id="col-Idea" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Idea')">
+            <div class="kanban-column-header">
+              <span>Idea 💡</span>
+              <span class="count-badge" id="count-Idea">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Idea"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Investigando" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Investigando')">
+            <div class="kanban-column-header">
+              <span>Investigando 🔍</span>
+              <span class="count-badge" id="count-Investigando">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Investigando"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Diseñando" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Diseñando')">
+            <div class="kanban-column-header">
+              <span>Diseñando ✏️</span>
+              <span class="count-badge" id="count-Diseñando">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Diseñando"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Probando" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Probando')">
+            <div class="kanban-column-header">
+              <span>Probando 🧪</span>
+              <span class="count-badge" id="count-Probando">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Probando"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Aplicando" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Aplicando')">
+            <div class="kanban-column-header">
+              <span>Aplicando 🏫</span>
+              <span class="count-badge" id="count-Aplicando">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Aplicando"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Documentando" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Documentando')">
+            <div class="kanban-column-header">
+              <span>Documentando 📝</span>
+              <span class="count-badge" id="count-Documentando">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Documentando"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Finalizado" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Finalizado')">
+            <div class="kanban-column-header">
+              <span>Finalizado 🎉</span>
+              <span class="count-badge" id="count-Finalizado">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Finalizado"></div>
+          </div>
+
+          <div class="kanban-column" id="col-Pausado" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" ondrop="drop(event, 'Pausado')">
+            <div class="kanban-column-header">
+              <span>Pausado ⏸️</span>
+              <span class="count-badge" id="count-Pausado">0</span>
+            </div>
+            <div class="kanban-cards-container" id="cards-Pausado"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: CARTA GANTT UNIFICADA -->
+    <div id="view-gantt" class="view-content">
+      <div class="gantt-container">
+        <!-- Gantt Calendar Header -->
+        <div class="gantt-header">
+          <div class="gantt-header-cell">Proyecto / Fase</div>
+          <div class="gantt-header-cell">Junio</div>
+          <div class="gantt-header-cell">Julio</div>
+          <div class="gantt-header-cell">Agosto</div>
+          <div class="gantt-header-cell">Septiembre</div>
+          <div class="gantt-header-cell">Octubre</div>
+          <div class="gantt-header-cell">Noviembre</div>
+          <div class="gantt-header-cell">Diciembre</div>
+        </div>
+        
+        <!-- Gantt Calendar Body -->
+        <div class="gantt-body" id="gantt-rows-container">
+          <!-- Rows will be injected by JavaScript -->
+        </div>
+      </div>
+
+      <div class="gantt-legend">
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--type-metodologia);"></div> Metodología</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--type-taller);"></div> Taller</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--type-recurso);"></div> Recurso</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--type-laboratorio);"></div> Laboratorio</div>
+        <div class="legend-item"><div class="legend-color" style="background-color: var(--type-libro);"></div> Libro</div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: RUTA PEDAGÓGICA (HOW TO START) -->
+    <div id="view-ruta" class="view-content">
+      <div class="ruta-layout">
+        <div class="ruta-line"></div>
+        
+        <!-- Step 1 -->
+        <div class="ruta-step">
+          <div class="ruta-badge">
+            <span>Paso</span>
+            <h4>01</h4>
+          </div>
+          <div class="ruta-card">
+            <h3>Estandarización y Herramientas <span class="time-label">Junio</span></h3>
+            <p>El cimiento del ecosistema. Antes de escribir sesiones o partituras, debes fijar la infraestructura técnica y el lenguaje gráfico común para evitar duplicar trabajo.</p>
+            <div class="ruta-projects-list">
+              <div class="ruta-project-row" onclick="showProjectDetails('percutodo')">
+                <span>🥁 Estandarización de sistema gráfico</span>
+                <span class="desc-preview">Establecer bigrama y transición al pentagrama</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('reversiones_suno')">
+                <span>🤖 Configuración de flujo en Suno AI</span>
+                <span class="desc-preview">Dominar comandos, prompts y voz propia en Suno</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="ruta-step">
+          <div class="ruta-badge">
+            <span>Paso</span>
+            <h4>02</h4>
+          </div>
+          <div class="ruta-card">
+            <h3>Creadores de Contenido y Preescolar <span class="time-label">Julio - Agosto</span></h3>
+            <p>Comienzas a generar los materiales que tienen mayor tiempo de maduración o que alimentarán a otros. Las canciones de Suno y las rutinas preescolares son los cimientos de la práctica diaria.</p>
+            <div class="ruta-projects-list">
+              <div class="ruta-project-row" onclick="showProjectDetails('libro_preescolar')">
+                <span>🧸 Redacción Libro Preescolar (Pre-k)</span>
+                <span class="desc-preview">12 sesiones y rutinas de bienvenida/cierre</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('reversiones_suno')">
+                <span>🤖 Producción Playlist Pre-K con Suno</span>
+                <span class="desc-preview">Grabar y procesar las reversiones con tu voz</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('cancionero_infantil')">
+                <span>📼 Transcripción de partituras (1-15)</span>
+                <span class="desc-preview">Edición en MuseScore del repertorio seleccionado</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="ruta-step">
+          <div class="ruta-badge">
+            <span>Paso</span>
+            <h4>03</h4>
+          </div>
+          <div class="ruta-card">
+            <h3>Metodologías de Aula y Laboratorios <span class="time-label">Septiembre - Octubre</span></h3>
+            <p>Fase de alta densidad creativa. Redactas las sesiones de aula principales para los proyectos core de acceso a la música y pones a prueba los laboratorios de construcción física.</p>
+            <div class="ruta-projects-list">
+              <div class="ruta-project-row" onclick="showProjectDetails('percutodo')">
+                <span>🥁 Banco de 18 Sesiones de Percutodo</span>
+                <span class="desc-preview">Bloques de imitación, creación y performance</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('boomwhackers')">
+                <span>🌈 Progresión y Sesiones de Boomwhackers</span>
+                <span class="desc-preview">Planificar el ensamble armónico y partituras en color</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('botellas_aire')">
+                <span>🍾 Proyecto Botellas con Aire (Secuencia Orff)</span>
+                <span class="desc-preview">Guía didáctica y 3 canciones orquestales</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('guitarra_una_cuerda')">
+                <span>🎸 Guitarra de una cuerda y Piezoeléctricos</span>
+                <span class="desc-preview">Secuencia de construcción, efectos y 5 canciones</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="ruta-step">
+          <div class="ruta-badge">
+            <span>Paso</span>
+            <h4>04</h4>
+          </div>
+          <div class="ruta-card">
+            <h3>Talleres de Tecnología y Automatización <span class="time-label">Septiembre - Noviembre</span></h3>
+            <p>Llevas tu práctica y tus conocimientos a un formato replicable para terceros. Diseñas talleres de capacitación y material comercial para vender a colegios.</p>
+            <div class="ruta-projects-list">
+              <div class="ruta-project-row" onclick="showProjectDetails('ia_docentes')">
+                <span>🏫 IA para Docentes I & II (Dossier Comercial)</span>
+                <span class="desc-preview">Estructurar niveles base y ventas directas</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('makey_makey')">
+                <span>🎤 Taller didáctico Makey Makey</span>
+                <span class="desc-preview">Diseño de 12 actividades y banda de música</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('vibecoding')">
+                <span>💻 Códigos Madre de Vibecoding</span>
+                <span class="desc-preview">Desarrollo de plantillas interactivas MediaPipe</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="ruta-step">
+          <div class="ruta-badge">
+            <span>Paso</span>
+            <h4>05</h4>
+          </div>
+          <div class="ruta-card">
+            <h3>Sinergias, Códigos QR y Publicación <span class="time-label">Noviembre - Diciembre</span></h3>
+            <p>Fase final de integración. Unes los códigos de las canciones Suno a las partituras de los libros y al Cancionero, terminas las maquetaciones y cierras las evidencias del año.</p>
+            <div class="ruta-projects-list">
+              <div class="ruta-project-row" onclick="showProjectDetails('cancionero_infantil')">
+                <span>📼 Compilación e integración QR del cancionero</span>
+                <span class="desc-preview">30 canciones listas para distribución familiar</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+              <div class="ruta-project-row" onclick="showProjectDetails('libro_preescolar')">
+                <span>🧸 Edición final del Manual Docente Preescolar</span>
+                <span class="desc-preview">Borrador final diagramado listo para pilotar en 2027</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: BIBLIOTECA (PROJECT CARDS) -->
+    <div id="view-biblioteca" class="view-content">
+      <div class="library-grid" id="library-cards-container">
+        <!-- Cards will be injected by JavaScript -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- DETAIL DRAWER OVERLAY -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
+
+  <!-- DETAIL DRAWER -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <h3 id="drawer-project-title">Project Title</h3>
+        <span class="badge" id="drawer-project-type">Type</span>
+      </div>
+      <button class="close-drawer-btn" onclick="closeDrawer()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Metadata block -->
+      <div class="drawer-meta-grid">
+        <div class="drawer-meta-item">
+          <span>Prioridad</span>
+          <strong id="drawer-project-priority"><i class="fa-solid fa-circle-exclamation"></i> Alta</strong>
+        </div>
+        <div class="drawer-meta-item">
+          <span>Nivel Energía</span>
+          <strong id="drawer-project-energy"><i class="fa-solid fa-battery-three-quarters"></i> Medio</strong>
+        </div>
+      </div>
+
+      <!-- Purpose Section -->
+      <div class="drawer-section">
+        <h4><i class="fa-solid fa-bullseye"></i> Propósito del Proyecto</h4>
+        <p id="drawer-project-purpose">Project purpose goes here...</p>
+      </div>
+
+      <!-- Context Section -->
+      <div class="drawer-section">
+        <h4><i class="fa-solid fa-triangle-exclamation"></i> Lo que NO es</h4>
+        <p id="drawer-project-not">What this is not...</p>
+      </div>
+
+      <!-- Deliverables Section -->
+      <div class="drawer-section">
+        <h4><i class="fa-solid fa-gift"></i> Entregables Clave 2026</h4>
+        <div class="deliverables-list" id="drawer-project-deliverables">
+          <!-- Deliverables will be injected -->
+        </div>
+      </div>
+
+      <!-- Gantt / Tasks Section -->
+      <div class="drawer-section">
+        <h4><i class="fa-solid fa-calendar-days"></i> Checklist e Hitos de Trabajo</h4>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; margin-top: -4px;">
+          Haz clic en cada tarea para marcarla como completada y actualizar tu progreso.
+        </p>
+        <div class="tasks-timeline" id="drawer-project-tasks">
+          <!-- Tasks will be injected -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DATA & LOGIC -->
+  <script>
+    // Core project dataset compiled from Manuel's documents
+    const DEFAULT_PROJECTS = [
+      {
+        id: "percutodo",
+        title: "🥁 Percutodo",
+        type: "Metodología",
+        energy: "Alto",
+        priority: "Alta",
+        status: "Activo",
+        color: "var(--type-metodologia)",
+        purpose: "Democratizar el acceso a la música mediante experiencias colectivas, lúdicas y accesibles, donde la exploración del sonido y el timbre precede al concepto musical.",
+        problem: "Barreras de entrada económicas en clases de música y metodologías teóricas pasivas que limitan la motricidad.",
+        whatIsNot: "Ejercicios mecánicos repetitivos de ritmos en pizarras, clases estáticas y sentadas sin corporalidad, o teoría musical antes de hacer música.",
+        deliverables: [
+          "Documento fundacional/constitución pedagógica de Percutodo.",
+          "Estandarización del sistema gráfico (transición del bigrama al pentagrama).",
+          "Banco de 18 sesiones didácticas progresivas (Descubrir, Construir, Compartir).",
+          "Fundamentación científica basada en evidencia neurocognitiva.",
+          "Libro Percutodo (Volumen 1: Fundamentos + Sesiones).",
+          "Carpeta de evidencias y videos en el aula estructurada."
+        ],
+        ganttTasks: [
+          { name: "Definición del sistema gráfico (Bigrama/Pentagrama)", month: "Junio" },
+          { name: "Sistematización de sesiones 1-9 (Bloque Descubrir)", month: "Julio - Agosto" },
+          { name: "Sistematización de sesiones 10-18 (Construir & Compartir)", month: "Septiembre - Octubre" },
+          { name: "Redacción de la fundamentación neurocientífica", month: "Septiembre - Octubre" },
+          { name: "Maquetación del borrador del libro final", month: "Noviembre" },
+          { name: "Revisión final de evidencias e integración QR", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Fundamentos, 18 sesiones y libro"
+      },
+      {
+        id: "boomwhackers",
+        title: "🌈 Boomwhackers",
+        type: "Metodología",
+        energy: "Medio",
+        priority: "Media",
+        status: "Activo",
+        color: "var(--energy-medium)",
+        purpose: "Brindar una entrada rápida, grupal y lúdica al aprendizaje melódico y armónico mediante el uso de tubos de colores coordinados, enfatizando la interdependencia colectiva ('sin ti, el ensamble no suena').",
+        problem: "Dificultad tradicional de enseñar armonía y melodía grupal rápida de manera lúdica y física.",
+        whatIsNot: "Seguir partituras mecánicas de colores sentado sin comprensión, memorización aislada del grupo o teoría rígida.",
+        deliverables: [
+          "Guía metodológica con 18 actividades estructuradas y 'rimadas'.",
+          "Sistema de partituras e indicaciones visuales con códigos de colores.",
+          "Marco didáctico de 3 etapas claras (Descubrir, Construir, Integrar).",
+          "Libro impreso básico de actividades en color para escuelas."
+        ],
+        ganttTasks: [
+          { name: "Estandarización de colores y sistema de lectura", month: "Junio" },
+          { name: "Diseño de actividades 1-9 (Etapa Descubrir/Melodía simple)", month: "Julio - Agosto" },
+          { name: "Diseño de actividades 10-18 (Etapa Integrar/Armonía/Bajos)", month: "Septiembre - Octubre" },
+          { name: "Edición de partituras de colores e ilustraciones", month: "Noviembre" },
+          { name: "Compilación del Manual Boomwhackers 2026", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: 18 actividades y sistema de color"
+      },
+      {
+        id: "cuerdotodo",
+        title: "🎻 Cuerdotodo",
+        type: "Metodología",
+        energy: "Medio",
+        priority: "Media",
+        status: "Idea",
+        color: "var(--type-metodologia)",
+        purpose: "Construir un puente lúdico y colectivo de acceso a instrumentos de cuerda (ukelele, guitarra) a través de un sistema de simplificación de acordes iniciales para evitar la frustración técnica.",
+        problem: "Alta frustración inicial de los estudiantes al enfrentarse a la digitación de acordes de cuerda tradicionales.",
+        whatIsNot: "Ejercicios repetitivos y aislados de escalas mecánicas, clases individuales desconectadas del grupo o teoría rígida previa.",
+        deliverables: [
+          "Currículo estructurado en 12 sesiones de progresión gradual.",
+          "Sistema didáctico de simplificación de acordes ('acordes con un dedo').",
+          "Libro de Cuerdotodo con tablaturas y repertorio por niveles.",
+          "Videos tutoriales de referencia didáctica para el estudiante."
+        ],
+        ganttTasks: [
+          { name: "Curaduría del repertorio y progresión de acordes", month: "Junio" },
+          { name: "Redacción de sesiones 1-6 (Iniciación y 3 cuerdas)", month: "Julio - Agosto" },
+          { name: "Redacción de sesiones 7-12 (Acordes completos y creación)", month: "Septiembre - Octubre" },
+          { name: "Grabación de videos tutoriales de apoyo", month: "Noviembre" },
+          { name: "Maquetación del Libro Cuerdotodo", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: 12 sesiones progresivas y tablaturas"
+      },
+      {
+        id: "libro_preescolar",
+        title: "🧸 Libro Preescolar",
+        type: "Libro",
+        energy: "Alto",
+        priority: "Alta",
+        status: "Diseñando",
+        color: "var(--type-libro)",
+        purpose: "Crear un manual didáctico completo para profesores de educación inicial que integre rutinas pedagógicas musicales estructuradas (entrada, transición, cierre) y metodologías activas (Orff, Dalcroze).",
+        problem: "Inseguridad de los docentes no especialistas al hacer clases de música en niveles iniciales (Pre-K/Kinder) y carencia de metodologías de movimiento locomotor.",
+        whatIsNot: "Un libro típico de colorear instrumentos o rellenar figuras de notas en papel; actividades repetitivas sentados.",
+        deliverables: [
+          "Guía de implementación de rutinas de aula mediante la música.",
+          "12 sesiones planificadas para Pre-Kínder y 12 para Kínder.",
+          "Ilustraciones superiores de distribución espacial y dinámicas de grupo.",
+          "Libro digital e impreso estructurado con fundamentos y enlaces QR."
+        ],
+        ganttTasks: [
+          { name: "Diseño del marco pedagógico y rutinas base", month: "Junio" },
+          { name: "Redacción de 12 sesiones de Pre-kínder", month: "Julio - Agosto" },
+          { name: "Redacción de 12 sesiones de Kínder", month: "Septiembre - Octubre" },
+          { name: "Diseño de diagramas espaciales de aula e ilustraciones", month: "Noviembre" },
+          { name: "Maquetación y maquetado final del Libro", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: 24 sesiones (Pre-K / Kinder) y rutinas"
+      },
+      {
+        id: "cancionero_infantil",
+        title: "📼 Cancionero Infantil",
+        type: "Recurso",
+        energy: "Medio",
+        priority: "Media",
+        status: "Diseñando",
+        color: "var(--type-recurso)",
+        purpose: "Compilar, editar y estructurar un repertorio oficial de 30 canciones infantiles y folclóricas adaptadas en limpio, sirviendo como núcleo común para clases y vinculación familiar.",
+        problem: "Repertorio de aula desorganizado, partituras inconsistentes o de baja calidad, y dispersión de materiales.",
+        whatIsNot: "Una lista desordenada de letras o acordes descargada sin criterios pedagógicos ni sugerencias prácticas.",
+        deliverables: [
+          "Selección didáctica de 30 canciones prioritarias.",
+          "Partituras editadas en MuseScore en limpio (melodía, acordes).",
+          "Ficha pedagógica por canción con metas y actividades sugeridas.",
+          "Cancionero Digital compilado listo para compartir."
+        ],
+        ganttTasks: [
+          { name: "Selección final de las 30 canciones infantiles", month: "Junio" },
+          { name: "Transcripción y arreglos de canciones 1-15 (MuseScore)", month: "Julio - Agosto" },
+          { name: "Transcripción de canciones 16-30 en MuseScore", month: "Septiembre - Octubre" },
+          { name: "Estructuración de fichas pedagógicas por canción", month: "Noviembre" },
+          { name: "Compilación digital e integración de códigos QR", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Transcripción de 30 partituras y fichas"
+      },
+      {
+        id: "reversiones_suno",
+        title: "🤖 Reversiones Suno",
+        type: "Recurso",
+        energy: "Medio",
+        priority: "Media",
+        status: "Diseñando",
+        color: "var(--accent-primary)",
+        purpose: "Aprender Suno AI para producir reversiones dinámicas de canciones infantiles tradicionales utilizando tu voz, con el fin de insertarlas mediante códigos QR en los materiales del aula.",
+        problem: "Inexistencia de canciones didácticas grabadas con arreglos modernos o con la voz del profesor de confianza para que los niños escuchen en el hogar.",
+        whatIsNot: "Generar música artificial automática sin criterio para reemplazar al docente o un proyecto de música puramente comercial.",
+        deliverables: [
+          "Dominio técnico de la herramienta Suno (curva completada).",
+          "Flujo de trabajo de grabación y postprocesamiento de voz propia.",
+          "Playlist de reversiones grabadas vinculada al Libro Preescolar.",
+          "Generador de códigos QR integrados en los libros físicos."
+        ],
+        ganttTasks: [
+          { name: "Curva de aprendizaje de Suno (parámetros y voz)", month: "Junio" },
+          { name: "Producción de canciones para Pre-Kínder (Suno + Voz)", month: "Julio - Agosto" },
+          { name: "Producción de canciones para Kínder y Folclore", month: "Septiembre - Octubre" },
+          { name: "Vinculación y generación de códigos QR de audio", month: "Noviembre" },
+          { name: "Lanzamiento de playlist y test de uso familiar", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Producción musical IA y códigos QR"
+      },
+      {
+        id: "botellas_aire",
+        title: "🍾 Botella con Aire",
+        type: "Laboratorio",
+        energy: "Medio",
+        priority: "Baja",
+        status: "Idea",
+        color: "var(--type-laboratorio)",
+        purpose: "Desarrollar una secuencia didáctica en base a botellas de plástico/vidrio afinadas por presión de aire, vinculando la ciencia acústica y el ensamble musical Orff.",
+        problem: "Materiales escolares costosos y escasez de actividades interdisciplinarias de física del sonido de manera práctica.",
+        whatIsNot: "Una manualidad decorativa aislada ('decorar la botella y listo') sin afinación sistemática ni repertorio para ensamble.",
+        deliverables: [
+          "Manual técnico de construcción y afinación por aire.",
+          "Propuesta de ensamble instrumental tipo orquesta Orff.",
+          "Arreglo de 3 canciones infantiles para ensamble de botellas.",
+          "Secuencia didáctica del docente y videos demostrativos."
+        ],
+        ganttTasks: [
+          { name: "Pruebas de afinación y diseño de tapones", month: "Junio" },
+          { name: "Redacción de la guía paso a paso de construcción", month: "Julio - Agosto" },
+          { name: "Arreglo de las 3 canciones y diseño de sesiones", month: "Septiembre - Octubre" },
+          { name: "Prueba piloto en sala de clases y videos", month: "Noviembre" },
+          { name: "Edición final del manual del laboratorio", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Prototipo físico, didáctica y arreglos"
+      },
+      {
+        id: "guitarra_una_cuerda",
+        title: "🎸 Guitarra de 1 Cuerda",
+        type: "Laboratorio",
+        energy: "Alto",
+        priority: "Media",
+        status: "Idea",
+        color: "var(--type-laboratorio)",
+        purpose: "Diseñar y construir un instrumento rudimentario amplificado mediante piezoeléctrico en un listón de madera para enseñar los principios de tensión, vibración y acompañamiento con efectos.",
+        problem: "Falta de aproximación física y tecnológica a la construcción de instrumentos de cuerda en escuelas públicas y rurales.",
+        whatIsNot: "Un juguete que no mantiene la afinación, o clases complejas de soldadura de cables sin enfoque práctico en el aula.",
+        deliverables: [
+          "Manual de luthería urbana (planos de construcción simples).",
+          "Esquema de amplificación piezoeléctrica a bajo costo.",
+          "Repertorio adaptado de 5 canciones para ejecutar colectivamente.",
+          "Videos demostrativos de montaje y ejecución musical con pedales."
+        ],
+        ganttTasks: [
+          { name: "Diseño mecánico y compra de materiales (piezos, clavijas)", month: "Junio" },
+          { name: "Desarrollo del sistema de amplificación y efectos", month: "Julio - Agosto" },
+          { name: "Creación del repertorio de 5 canciones", month: "Septiembre - Octubre" },
+          { name: "Pilotaje de ensamble colectivo amplificado", month: "Noviembre" },
+          { name: "Compilación del manual ilustrado del proyecto", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Luthería, efectos y repertorio"
+      },
+      {
+        id: "ia_docentes",
+        title: "🏫 IA para Docentes",
+        type: "Taller",
+        energy: "Alto",
+        priority: "Alta",
+        status: "Activo",
+        color: "var(--type-taller)",
+        purpose: "Desarrollar una propuesta de formación docente comercial de dos niveles sobre IA, reduciendo drásticamente su carga de trabajo administrativa para que recuperen tiempo de enseñanza activa.",
+        problem: "Estrés y sobrecarga administrativa del profesorado y subutilización de tecnologías de IA avanzada.",
+        whatIsNot: "Cursos informáticos abstractos sobre algoritmos, listas de páginas web aleatorias sin fin pedagógico, o fomentar el plagio y la deshonestidad académica.",
+        deliverables: [
+          "Dossier comercial enfocado en colegios e instituciones.",
+          "Contenidos y metodologías del Nivel I: Fundamentos, Prompts, Gmas, NotebookLM.",
+          "Contenidos del Nivel II: Flujos automatizados y Agentes Inteligentes.",
+          "Videos y presentaciones de capacitación."
+        ],
+        ganttTasks: [
+          { name: "Diseño de Gemas/GPTs pedagógicos y currículo", month: "Junio" },
+          { name: "Creación de diapositivas, guías y videos de Nivel I", month: "Julio - Agosto" },
+          { name: "Desarrollo de casos y flujos del Nivel II (Agentes)", month: "Septiembre - Octubre" },
+          { name: "Estrategia de ventas y pilotaje comercial", month: "Noviembre" },
+          { name: "Lanzamiento oficial de los cursos para venta", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Formación comercial niveles I & II"
+      },
+      {
+        id: "makey_makey",
+        title: "🎤 Taller Makey Makey",
+        type: "Taller",
+        energy: "Medio",
+        priority: "Media",
+        status: "Activo",
+        color: "var(--type-taller)",
+        purpose: "Diseñar un taller formativo para docentes enfocado en el uso de la interfaz Makey Makey, permitiéndoles crear instrumentos interactivos e integrarlos en dinámicas grupales (MIDI/Ableton).",
+        problem: "Inseguridad docente para incorporar sensores y tecnologías de interacción física y computación creativa.",
+        whatIsNot: "Enseñar electrónica de circuitos sin aplicación lúdica, o actividades de uso individual y pasivo en pantallas.",
+        deliverables: [
+          "Manual docente del Taller con 12 actividades secuenciadas.",
+          "Guías de configuración técnica para MIDI, tablets y Ableton.",
+          "Modelo de dinámicas para formar 'Bandas Makey Makey' escolares.",
+          "Vídeos tutoriales de soporte para profesores."
+        ],
+        ganttTasks: [
+          { name: "Planificación de las dinámicas del taller", month: "Junio" },
+          { name: "Redacción de actividades 1-6 (Conexiones básicas)", month: "Julio - Agosto" },
+          { name: "Redacción de actividades 7-12 (Midi/Ableton avanzado)", month: "Septiembre - Octubre" },
+          { name: "Grabación de evidencias con el kit Makey Makey", month: "Noviembre" },
+          { name: "Maquetación del manual digital docente", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: 12 actividades y guía Ableton"
+      },
+      {
+        id: "vibecoding",
+        title: "💻 Taller Vibecoding",
+        type: "Taller",
+        energy: "Alto",
+        priority: "Media",
+        status: "Investigando",
+        color: "var(--accent-secondary)",
+        purpose: "Entregar a docentes 'códigos madre' o plantillas interactivas modificables (usando la cámara web y MediaPipe) para que experimenten y creen juegos musicales interactivos sin necesidad de programar.",
+        problem: "Miedo a la programación informática y falta de herramientas de interacción corporal interactiva en aula.",
+        whatIsNot: "Enseñar lenguajes de programación abstractos y sintaxis compleja, o efectos interactivos sin intención pedagógica.",
+        deliverables: [
+          "Carpeta con códigos base (código madre) adaptables y comentados.",
+          "Guía didáctica de personalización de variables en tiempo real.",
+          "Secuencia didáctica del taller de iniciación para profesores.",
+          "Repositorio de plantillas estructurado por concepto musical."
+        ],
+        ganttTasks: [
+          { name: "Investigación y testeo de librerías MediaPipe / WebAudio", month: "Junio" },
+          { name: "Programación y comentarios de los 6 códigos madre", month: "Julio - Agosto" },
+          { name: "Estructuración didáctica del taller y plantillas", month: "Septiembre - Octubre" },
+          { name: "Testeo del taller con docentes seleccionados", month: "Noviembre" },
+          { name: "Entrega del repositorio digital comentado", month: "Diciembre" }
+        ],
+        ganttRange: "range-jun-dic",
+        ganttText: "Jun - Dic: Códigos base (MediaPipe) y taller"
+      }
+    ];
+
+    // Stepper info for pedagogical model
+    const pedagogicalStepsInfo = {
+      acceso: {
+        title: "1. Acceso (Entrada Demócrata)",
+        text: "El estudiante entra al mundo musical sin barreras técnicas ni miedo al error. Utilización de materiales muy simples (baldes, botellas, cuerpo, una cuerda) para asegurar el éxito inmediato desde el primer minuto."
+      },
+      experiencia: {
+        title: "2. Experiencia (Cuerpo y Espacio)",
+        text: "Vivir el fenómeno físico y rítmico antes de nombrarlo. El estudiante realiza movimientos locomotores (caminar, girar sillas, golpear ritmos) sintiendo la métrica con todo su cuerpo."
+      },
+      representacion: {
+        title: "3. Representación (Híbrida e Icónica)",
+        text: "Traspaso de la vivencia a un plano visual. Se utilizan bigramas y colores para facilitar la transición a la partitura convencional, liberando carga cognitiva."
+      },
+      construccion: {
+        title: "4. Construcción (Luthería y Tecnología)",
+        text: "El estudiante no solo interpreta; también construye su interfaz sonora (botellas con aire afinables, guitarras de una cuerda con piezos, interfaces Makey Makey)."
+      },
+      performance: {
+        title: "5. Performance (Ensamble Colectivo)",
+        text: "La música se transforma en un producto social y escénico. El juego rítmico y melódico de interdependencia se presenta al colectivo de manera espacialmente dinámica."
+      },
+      reflexion: {
+        title: "6. Reflexión (Bitácora de Saberes)",
+        text: "El estudiante y el profesor evalúan la sesión de manera sencilla: ¿Qué hicimos? ¿Qué funcionó? ¿Qué cambiaríamos? Capturando el aprendizaje tácito antes de olvidarlo."
+      }
+    };
+
+    // Database state loaded from localStorage or initialized
+    let dbProjects = [];
+    let activeView = "ecosistema";
+    let filteredProjects = [];
+
+    // Initialize application data
+    function initData() {
+      const stored = localStorage.getItem("ecosistema_projects_v2");
+      if (stored) {
+        dbProjects = JSON.parse(stored);
+      } else {
+        // Build base database adding completedTasks tracking
+        dbProjects = DEFAULT_PROJECTS.map(proj => ({
+          ...proj,
+          completedTasks: [] // Index numbers of completed tasks
+        }));
+        saveData();
+      }
+      filteredProjects = [...dbProjects];
+    }
+
+    function saveData() {
+      localStorage.setItem("ecosistema_projects_v2", JSON.stringify(dbProjects));
+    }
+
+    function resetData() {
+      if (confirm("¿Estás seguro de que deseas restablecer todos los datos al estado original? Esto borrará tu progreso y columnas modificadas.")) {
+        localStorage.removeItem("ecosistema_projects_v2");
+        initData();
+        window.location.reload();
+      }
+    }
+
+    // Document setup
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set dark theme by default
+      document.documentElement.setAttribute("data-theme", "dark");
+      
+      // Initialize database
+      initData();
+      
+      // Load UI components
+      updateKPIs();
+      renderKanban();
+      renderGantt();
+      renderCards();
+
+      // Start on overview page
+      switchView("ecosistema");
+    });
+
+    // View switcher
+    function switchView(viewId) {
+      activeView = viewId;
+      
+      // Update sidebar active state
+      document.querySelectorAll(".nav-menu button").forEach((btn, idx) => {
+        btn.classList.remove("active");
+      });
+      
+      const btnMap = ["ecosistema", "kanban", "gantt", "ruta", "biblioteca"];
+      const activeIdx = btnMap.indexOf(viewId);
+      if (activeIdx !== -1) {
+        document.querySelectorAll(".nav-menu button")[activeIdx].classList.add("active");
+      }
+
+      // Update titles
+      const titleEl = document.getElementById("view-title");
+      const subtitleEl = document.getElementById("view-subtitle");
+      const filterBar = document.getElementById("filter-bar");
+
+      if (viewId === "ecosistema") {
+        titleEl.textContent = "Ecosistema 2026";
+        subtitleEl.textContent = "Resumen ejecutivo y modelo de pedagogías activas";
+        filterBar.style.display = "none";
+      } else if (viewId === "kanban") {
+        titleEl.textContent = "Tablero Kanban";
+        subtitleEl.textContent = "Arrastra los proyectos entre columnas para actualizar sus estados";
+        filterBar.style.display = "flex";
+      } else if (viewId === "gantt") {
+        titleEl.textContent = "Carta Gantt Unificada";
+        subtitleEl.textContent = "Cronograma mensual detallado de entregables (Junio - Diciembre 2026)";
+        filterBar.style.display = "flex";
+      } else if (viewId === "ruta") {
+        titleEl.textContent = "Ruta Pedagógica Recomendada";
+        subtitleEl.textContent = "¿Por dónde empezar? Secuencia óptima para maximizar sinergias";
+        filterBar.style.display = "none";
+      } else if (viewId === "biblioteca") {
+        titleEl.textContent = "Biblioteca de Fichas";
+        subtitleEl.textContent = "Detalles técnicos, propósitos y ADN de cada proyecto";
+        filterBar.style.display = "flex";
+      }
+
+      // Toggle active view content
+      document.querySelectorAll(".view-content").forEach(content => {
+        content.classList.remove("active");
+      });
+      document.getElementById(`view-${viewId}`).classList.add("active");
+      
+      // Close drawer if open
+      closeDrawer();
+    }
+
+    // Theme toggler
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeIcon = document.getElementById("theme-icon");
+      if (html.getAttribute("data-theme") === "dark") {
+        html.setAttribute("data-theme", "light");
+        themeIcon.className = "fa-solid fa-sun";
+      } else {
+        html.setAttribute("data-theme", "dark");
+        themeIcon.className = "fa-solid fa-moon";
+      }
+    }
+
+    // Interactive step highlights in overview
+    function showStepDetail(stepId) {
+      document.querySelectorAll(".step-node").forEach(node => {
+        node.classList.remove("active");
+      });
+      
+      const stepIndex = ["acceso", "experiencia", "representacion", "construccion", "performance", "reflexion"].indexOf(stepId);
+      document.querySelectorAll(".step-node")[stepIndex].classList.add("active");
+
+      const detail = pedagogicalStepsInfo[stepId];
+      const detailsBox = document.getElementById("step-details-content");
+      detailsBox.innerHTML = `
+        <h5>${detail.title}</h5>
+        <p>${detail.text}</p>
+      `;
+    }
+
+    // Global KPIs calculator
+    function updateKPIs() {
+      // 1. Total projects
+      document.getElementById("kpi-total").textContent = dbProjects.length;
+
+      // 2. Active projects (Those in Investigando, Diseñando, Probando, Aplicando, Documentando)
+      const activeStates = ["Investigando", "Diseñando", "Probando", "Aplicando", "Documentando"];
+      const activeCount = dbProjects.filter(p => activeStates.includes(p.status)).length;
+      document.getElementById("kpi-active").textContent = activeCount;
+
+      // 3. Completed task progress (%)
+      let totalTasks = 0;
+      let completedTasks = 0;
+      dbProjects.forEach(proj => {
+        totalTasks += proj.ganttTasks.length;
+        completedTasks += proj.completedTasks.length;
+      });
+      
+      const progressPct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      document.getElementById("kpi-tasks-progress").textContent = `${progressPct}%`;
+      
+      // 4. Hours estimation based on active projects
+      let estimatedHours = 0;
+      dbProjects.filter(p => activeStates.includes(p.status)).forEach(proj => {
+        if (proj.energy === "Alto") estimatedHours += 6;
+        else if (proj.energy === "Medio") estimatedHours += 4;
+        else estimatedHours += 2;
+      });
+      document.getElementById("kpi-hours").textContent = `~${estimatedHours} hrs`;
+    }
+
+    // Render Kanban cards and columns
+    function renderKanban() {
+      const columns = ["Idea", "Investigando", "Diseñando", "Probando", "Aplicando", "Documentando", "Finalizado", "Pausado"];
+      
+      columns.forEach(colName => {
+        const container = document.getElementById(`cards-${colName}`);
+        const countEl = document.getElementById(`count-${colName}`);
+        container.innerHTML = "";
+
+        const colProjects = filteredProjects.filter(p => p.status === colName);
+        countEl.textContent = colProjects.length;
+
+        colProjects.forEach(proj => {
+          const card = document.createElement("div");
+          card.className = "kanban-card";
+          card.setAttribute("draggable", "true");
+          card.setAttribute("ondragstart", `dragStart(event, '${proj.id}')`);
+          card.setAttribute("ondragend", "dragEnd(event)");
+          card.setAttribute("onclick", `showProjectDetails('${proj.id}')`);
+
+          // Calculate completed percentage
+          const pct = proj.ganttTasks.length > 0 ? Math.round((proj.completedTasks.length / proj.ganttTasks.length) * 100) : 0;
+
+          // Energy tag style
+          let energyIcon = "🌱";
+          if (proj.energy === "Alto") energyIcon = "🔥";
+          if (proj.energy === "Medio") energyIcon = "⚡";
+
+          card.innerHTML = `
+            <div class="kanban-card-title">${proj.title}</div>
+            <span class="kanban-card-type">${proj.type}</span>
+            <div class="kanban-card-progress">
+              <div class="kanban-card-progress-bar" style="width: ${pct}%"></div>
+            </div>
+            <div class="kanban-card-meta">
+              <span class="energy-indicator">${energyIcon} ${proj.energy}</span>
+              <span class="task-count">
+                <i class="fa-solid fa-list-check"></i> ${proj.completedTasks.length}/${proj.ganttTasks.length}
+              </span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      });
+    }
+
+    // Render Gantt Chart rows
+    function renderGantt() {
+      const container = document.getElementById("gantt-rows-container");
+      container.innerHTML = "";
+
+      if (filteredProjects.length === 0) {
+        container.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-muted)">No hay proyectos que coincidan con la búsqueda.</div>`;
+        return;
+      }
+
+      filteredProjects.forEach(proj => {
+        const row = document.createElement("div");
+        row.className = "gantt-row";
+
+        let badgeStyle = `background-color: var(--type-${proj.type.toLowerCase()})`;
+        if (proj.type === "Libro") badgeStyle = `background-color: var(--type-libro)`;
+
+        row.innerHTML = `
+          <div class="gantt-project-cell" onclick="showProjectDetails('${proj.id}')">
+            <span>${proj.title}</span>
+            <span class="type-badge" style="${badgeStyle}">${proj.type}</span>
+          </div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-grid-cell"></div>
+          <div class="gantt-bar ${proj.ganttRange}" style="background: linear-gradient(135deg, ${proj.color}, var(--accent-primary))" onclick="showProjectDetails('${proj.id}')">
+            ${proj.ganttText}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // Render Project library cards
+    function renderCards() {
+      const container = document.getElementById("library-cards-container");
+      container.innerHTML = "";
+
+      if (filteredProjects.length === 0) {
+        container.innerHTML = `<div style="padding: 24px; text-align: center; color: var(--text-muted); grid-column: span 3">No hay proyectos que coincidan con los filtros.</div>`;
+        return;
+      }
+
+      filteredProjects.forEach(proj => {
+        const card = document.createElement("div");
+        card.className = "project-card";
+        card.setAttribute("onclick", `showProjectDetails('${proj.id}')`);
+
+        let energyColor = "var(--energy-medium)";
+        if (proj.energy === "Alto") energyColor = "var(--energy-high)";
+        if (proj.energy === "Bajo") energyColor = "var(--energy-low)";
+
+        card.innerHTML = `
+          <div class="project-card-header">
+            <div class="project-card-title">
+              <h3>${proj.title}</h3>
+              <span>${proj.type}</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square" style="color: var(--text-muted); font-size: 0.8rem"></i>
+          </div>
+          <div class="project-card-body">
+            <p>${proj.purpose}</p>
+          </div>
+          <div class="project-card-meta">
+            <div class="meta-energy">
+              <div class="energy-dot" style="background-color: ${energyColor}"></div>
+              <span>Carga ${proj.energy}</span>
+            </div>
+            <div class="meta-deliverables">
+              <i class="fa-solid fa-list-check"></i>
+              <span>${proj.completedTasks.length}/${proj.ganttTasks.length} hitos</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Drag & Drop event handlers
+    let draggedProjectId = null;
+
+    function dragStart(e, projectId) {
+      draggedProjectId = projectId;
+      e.dataTransfer.setData("text/plain", projectId);
+      // Wait for next frame to set dragging class
+      setTimeout(() => {
+        e.target.classList.add("dragging");
+      }, 0);
+    }
+
+    function dragEnd(e) {
+      e.target.classList.remove("dragging");
+      draggedProjectId = null;
+      document.querySelectorAll(".kanban-column").forEach(col => {
+        col.classList.remove("drag-over");
+      });
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+    }
+
+    function dragEnter(e) {
+      e.preventDefault();
+      const col = e.currentTarget;
+      col.classList.add("drag-over");
+    }
+
+    function dragLeave(e) {
+      const col = e.currentTarget;
+      col.classList.remove("drag-over");
+    }
+
+    function drop(e, newStatus) {
+      e.preventDefault();
+      const col = e.currentTarget;
+      col.classList.remove("drag-over");
+
+      const projectId = e.dataTransfer.getData("text/plain") || draggedProjectId;
+      
+      if (projectId) {
+        const project = dbProjects.find(p => p.id === projectId);
+        if (project && project.status !== newStatus) {
+          project.status = newStatus;
+          saveData();
+          applyFilters();
+          updateKPIs();
+        }
+      }
+    }
+
+    // Interactive details drawer
+    function showProjectDetails(projId) {
+      const proj = dbProjects.find(p => p.id === projId);
+      if (!proj) return;
+
+      document.getElementById("drawer-project-title").textContent = proj.title;
+      document.getElementById("drawer-project-type").textContent = proj.type;
+      
+      let badgeStyle = `background-color: var(--type-${proj.type.toLowerCase()})`;
+      if (proj.type === "Libro") badgeStyle = `background-color: var(--type-libro)`;
+      document.getElementById("drawer-project-type").style = badgeStyle;
+
+      // Energy level tag
+      let energyHtml = "";
+      if (proj.energy === "Alto") energyHtml = `<i class="fa-solid fa-battery-full" style="color: var(--energy-high)"></i> Alto`;
+      if (proj.energy === "Medio") energyHtml = `<i class="fa-solid fa-battery-half" style="color: var(--energy-medium)"></i> Medio`;
+      if (proj.energy === "Bajo") energyHtml = `<i class="fa-solid fa-battery-quarter" style="color: var(--energy-low)"></i> Bajo`;
+
+      document.getElementById("drawer-project-energy").innerHTML = energyHtml;
+      
+      // Priority level tag
+      document.getElementById("drawer-project-priority").innerHTML = `
+        <i class="fa-solid fa-triangle-exclamation" style="color: ${proj.priority === "Alta" ? 'var(--energy-high)' : 'var(--text-muted)'}"></i> ${proj.priority}
+      `;
+
+      document.getElementById("drawer-project-purpose").textContent = proj.purpose;
+      document.getElementById("drawer-project-not").textContent = proj.whatIsNot;
+
+      // Deliverables List
+      const delivContainer = document.getElementById("drawer-project-deliverables");
+      delivContainer.innerHTML = "";
+      proj.deliverables.forEach(deliv => {
+        const item = document.createElement("div");
+        item.className = "deliverable-item";
+        item.innerHTML = `
+          <i class="fa-solid fa-circle-check"></i>
+          <span>${deliv}</span>
+        `;
+        delivContainer.appendChild(item);
+      });
+
+      // Interactive Tasks checklist
+      const tasksContainer = document.getElementById("drawer-project-tasks");
+      tasksContainer.innerHTML = "";
+      proj.ganttTasks.forEach((task, idx) => {
+        const isDone = proj.completedTasks.includes(idx);
+        const item = document.createElement("div");
+        item.className = `task-timeline-item ${isDone ? 'done' : ''}`;
+        item.setAttribute("onclick", `toggleTaskState('${proj.id}', ${idx})`);
+
+        item.innerHTML = `
+          <div class="task-checkbox-wrapper">
+            <div class="task-checkbox">
+              <i class="fa-solid fa-check"></i>
+            </div>
+          </div>
+          <div class="task-content">
+            <h5>${task.name}</h5>
+            <p><i class="fa-solid fa-clock"></i> Plazo: ${task.month}</p>
+          </div>
+        `;
+        tasksContainer.appendChild(item);
+      });
+
+      // Activate drawer UI
+      document.getElementById("drawer-overlay").classList.add("active");
+      document.getElementById("drawer").classList.add("active");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawer-overlay").classList.remove("active");
+      document.getElementById("drawer").classList.remove("active");
+    }
+
+    // Toggle checklist item state
+    function toggleTaskState(projId, taskIdx) {
+      const proj = dbProjects.find(p => p.id === projId);
+      if (proj) {
+        const completedIndex = proj.completedTasks.indexOf(taskIdx);
+        if (completedIndex === -1) {
+          proj.completedTasks.push(taskIdx);
+        } else {
+          proj.completedTasks.splice(completedIndex, 1);
+        }
+        
+        saveData();
+        applyFilters();
+        updateKPIs();
+        
+        // Refresh open drawer UI to reflect changes
+        showProjectDetails(projId);
+      }
+    }
+
+    // Filter & Search application logic
+    function applyFilters() {
+      const searchVal = document.getElementById("search-box").value.toLowerCase();
+      const typeVal = document.getElementById("filter-type").value;
+      const energyVal = document.getElementById("filter-energy").value;
+
+      filteredProjects = dbProjects.filter(proj => {
+        const matchesSearch = proj.title.toLowerCase().includes(searchVal) || proj.purpose.toLowerCase().includes(searchVal);
+        const matchesType = typeVal === "todos" || proj.type === typeVal;
+        const matchesEnergy = energyVal === "todos" || proj.energy === energyVal;
+
+        return matchesSearch && matchesType && matchesEnergy;
+      });
+
+      renderKanban();
+      renderGantt();
+      renderCards();
+    }
+  </script>
+</body>
+</html>
